@@ -9,7 +9,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/demogest/medialib/internal/version.Version=${VERSION}" -o /medialib ./cmd/medialib
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ffmpeg ca-certificates tzdata && adduser -D -u 10001 medialib && mkdir -p /data /media && chown medialib /data
 COPY --from=build /medialib /usr/local/bin/medialib
 USER medialib
